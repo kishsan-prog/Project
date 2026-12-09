@@ -1,17 +1,10 @@
-// Sunset waves
-// Change a number. Watch it move.
-void mainImage( out vec4 fragColor, in vec2 fragCoord )
-{
-  vec2 uv = fragCoord / iResolution.xy;
-
-  vec3 sun = vec3(0.9, 0.6, 0.2);
-  vec3 sky = vec3(0.1, 0.05, 0.3);
-
-  float t = iTime * 0.5;
-  float bend = sin(uv.x * 8.0) * 0.05;
-  float h = uv.y + bend;
-
-  vec3 col = mix(sun, sky, smoothstep(0.0, 1.0, h));
-  col *= 0.8 + 0.2 * sin(h * 60.0 - t * 6.0);
-  fragColor = vec4(col, 1.0);
+void mainImage(out vec4 fragColor, in vec2 fragCoord) {
+    vec2 uv = fragCoord / iResolution.xy;
+    vec3 paint = vec3(uv.x, uv.y, 1.0);
+    vec3 bg = vec3(0.07, 0.06, 0.18); 
+    vec2 point = (uv - 0.5) * vec2(iResolution.x / iResolution.y, 1.0);
+    float d = length(point) - 0.25;
+    float circle = 1.0 - smoothstep(0.24, 0.25, length(point));
+    vec3 finalColor = mix(bg, paint, circle);
+    fragColor = vec4(finalColor, 1.0);
 }
