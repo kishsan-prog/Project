@@ -2,8 +2,8 @@
   "ver": "0.1",
   "info": {
     "id": "",
-    "name": "Project",
-    "description": "",
+    "name": "The Blue Circle",
+    "description": "This shader shows a dark blue background and a mix of three colours in the circle. The circle also moves from left to right.",
     "tags": []
   },
   "renderpass": [
